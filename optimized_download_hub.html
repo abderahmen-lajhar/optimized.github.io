@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptiMized - Download Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Fredoka (for the bubbly outlined gaming title) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --accent-teal: #2c5e5a;
+      --accent-teal-hover: #37736e;
+      --logo-stroke: #1ad1c5;
+      --glass-bg: rgba(18, 22, 24, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #f3f4f6;
+      overflow-x: hidden;
+      background-color: #0e1311;
+    }
+
+    /* Stylized Retro/Gaming Outlined Logo matching OptiProjects */
+    .gaming-logo {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      text-shadow:
+        -2px -2px 0 var(--logo-stroke),
+         2px -2px 0 var(--logo-stroke),
+        -2px  2px 0 var(--logo-stroke),
+         2px  2px 0 var(--logo-stroke),
+         0px  3px 8px rgba(0, 0, 0, 0.75);
+      user-select: none;
+    }
+
+    /* Glassmorphic Card Panels */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Custom Sleek Scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Blurred Scenic Voxel Background Layer */
+    #bg-layer {
+      position: fixed;
+      inset: -24px;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      filter: blur(14px) brightness(0.68) saturate(1.15);
+      transition: background-image 0.4s ease;
+    }
+
+    #bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at center, rgba(10, 15, 13, 0.22) 0%, rgba(5, 8, 7, 0.75) 100%);
+      pointer-events: none;
+    }
+
+    /* Active Category & Selected Row Highlight */
+    .cat-active {
+      background-color: var(--accent-teal) !important;
+      color: #ffffff !important;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .item-selected {
+      background-color: rgba(255, 255, 255, 0.13) !important;
+      border-left: 3px solid var(--logo-stroke);
+    }
+
+    .btn-teal {
+      background-color: var(--accent-teal);
+      transition: all 0.18s ease;
+    }
+    .btn-teal:hover {
+      background-color: var(--accent-teal-hover);
+      transform: translateY(-1px);
+    }
+    .btn-teal:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen relative">
+
+  <!-- Background Layers -->
+  <div id="bg-layer"></div>
+  <div id="bg-vignette"></div>
+
+  <!-- ===================================================================== -->
+  <!-- EMBEDDED SITE CONFIGURATION (Updated automatically on Export!)        -->
+  <!-- ===================================================================== -->
+  <script id="site-config-data" type="application/json">
+{
+  "siteTitle": "OptiMized",
+  "logoColor": "#1ad1c5",
+  "accentColor": "#2c5e5a",
+  "listSubtitle": "Curated & Optimized Downloads",
+  "downloadBoxTitle": "Downloads",
+  "downloadBtnText": "Download",
+  "footerText": "DMCA & Contact: admin@optimized.github.io",
+  "ownerPinHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+  "backgroundImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80",
+  "socials": {
+    "discord": "https://discord.com",
+    "youtube": "https://youtube.com",
+    "whatsapp": "https://whatsapp.com"
+  },
+  "widgets": {
+    "showTopPromo": true,
+    "topPromoTitle": "GITHUB PAGES HOSTED",
+    "topPromoSubtitle": "Fast, lightweight & open downloads",
+    "topPromoBadge": "VERIFIED",
+    "topPromoLink": "#",
+    "showBottomWidget": true,
+    "bottomWidgetTitle": "SYSTEM OPTIMIZER",
+    "bottomWidgetSubtitle": "Low-End PC & Gaming Tweaks",
+    "bottomWidgetTag": "LITE EDITION"
+  },
+  "categories": [
+    "Emulators",
+    "Mobile",
+    "Games",
+    "Ports",
+    "Mix",
+    "Extra",
+    "OptiCraft",
+    "Programs",
+    "Systems"
+  ],
+  "activeDefaultCategory": "Mix",
+  "items": [
+    {
+      "id": "item-1",
+      "title": "Unlocked BIOS Netbooks Pack",
+      "category": "Mix",
+      "tags": ["BIOS", "UTILITY"],
+      "version": "v2.4 • 18.4 MB",
+      "description": "Collection of unlocked BIOS images and flash utilities for legacy educational netbooks.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-2",
+      "title": "Brave 149 Win7/8.1",
+      "category": "Mix",
+      "tags": ["BACKPORT"],
+      "version": "v1.49 • 92.1 MB",
+      "description": "Backported Chromium-based Brave browser compatible with Windows 7 and Windows 8.1.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-3",
+      "title": "Post-Install OptiOS Toolkit",
+      "category": "Mix",
+      "tags": ["WINDOWS"],
+      "version": "v3.1 • 45.0 MB",
+      "description": "Essential drivers, runtimes, and debloat scripts for freshly installed lightweight Windows builds.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-4",
+      "title": "Chromium 144 WinXP/7",
+      "category": "Mix",
+      "tags": ["BACKPORT"],
+      "version": "v144 • 78.5 MB",
+      "description": "Modern web rendering backported for legacy Windows XP SP3 and Windows 7 machines.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-5",
+      "title": "Optimized Intel iGPU Drivers",
+      "category": "Mix",
+      "tags": ["IGPU"],
+      "version": "v15.40 • 112 MB",
+      "description": "Tweaked Intel HD Graphics drivers for improved frame pacing on integrated graphics.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-6",
+      "title": "Software GPU Emulator (SwiftShader)",
+      "category": "Mix",
+      "tags": ["GPU TO CPU"],
+      "version": "v4.1 • 14.2 MB",
+      "description": "Run DirectX/OpenGL apps on systems lacking hardware acceleration using CPU fallback.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-7",
+      "title": "Firefox 150 Win7/8.1",
+      "category": "Mix",
+      "tags": ["BACKPORT"],
+      "version": "v150 • 64.0 MB",
+      "description": "Custom backport build of Firefox with telemetry disabled and low RAM footprint.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-8",
+      "title": "GitHub Desktop Windows 7/8",
+      "category": "Mix",
+      "tags": ["BACKPORT"],
+      "version": "v3.2 • 88.3 MB",
+      "description": "Patched GitHub Desktop client working smoothly on Windows 7 and 8.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-9",
+      "title": "OptiCraft FPS Boost Modpack",
+      "category": "OptiCraft",
+      "tags": ["1.20.4", "FABRIC"],
+      "version": "v5.0 • 32.8 MB",
+      "description": "Sodium, Lithium, and custom shader-free lighting tweaks for 200+ FPS on low-end laptops.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-10",
+      "title": "Dolphin Lite Fork (Low-End)",
+      "category": "Emulators",
+      "tags": ["WII / GC", "OPTIMIZED"],
+      "version": "v5.0-opti • 24.5 MB",
+      "description": "Stripped-down Dolphin emulator build optimized for dual-core processors.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-11",
+      "title": "PPSSPP Vulkan / GLES Ultra-Lite",
+      "category": "Mobile",
+      "tags": ["ANDROID", "60FPS"],
+      "version": "v1.17 • 29.1 MB",
+      "description": "Pre-configured PSP emulator with frame-skip and texture scaling presets.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    },
+    {
+      "id": "item-12",
+      "title": "OptiOS 10 LTSC Superlite ISO",
+      "category": "Systems",
+      "tags": ["ISO", "WINDOWS 10"],
+      "version": "22H2 • 2.1 GB",
+      "description": "Ultra-lightweight Windows 10 image using under 700MB RAM at idle.",
+      "downloadUrl": "https://github.com",
+      "fileName": "",
+      "fileDataUrl": ""
+    }
+  ]
+}
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER ADMIN TOOLBAR (Only visible when unlocked by Owner)             -->
+  <!-- ===================================================================== -->
+  <div id="owner-toolbar" class="hidden sticky top-0 z-40 bg-teal-950/95 border-b border-teal-500/40 backdrop-blur-md px-4 py-2.5 shadow-xl">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-400/30">
+          <i class="fa-solid fa-crown text-amber-400"></i> OWNER MODE ACTIVE
+        </span>
+        <span class="text-xs text-gray-300 hidden sm:inline">Changes save locally; export <code class="text-teal-300">index.html</code> to push to GitHub.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openItemModal()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow transition">
+          <i class="fa-solid fa-cloud-arrow-up"></i> + Upload / Add File
+        </button>
+        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-100 border border-gray-600 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-sliders"></i> Customize Site & Categories
+        </button>
+        <button onclick="exportGitHubHTML()" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition" title="Downloads updated index.html ready to upload to your GitHub repository">
+          <i class="fa-brands fa-github"></i> Export index.html for GitHub
+        </button>
+        <button onclick="lockOwnerMode()" class="px-2.5 py-1.5 rounded-lg bg-red-900/60 hover:bg-red-800 text-red-200 border border-red-700/50 text-xs font-semibold flex items-center gap-1 transition" title="Lock Owner Mode">
+          <i class="fa-solid fa-lock"></i> Lock
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER BAR                                                        -->
+  <!-- ===================================================================== -->
+  <header class="w-full px-4 sm:px-6 pt-4 pb-2 flex flex-col md:flex-row items-center justify-between gap-4 z-10">
+    <!-- Left: Outlined Gaming Logo -->
+    <div class="flex items-center justify-between w-full md:w-auto">
+      <a href="#" onclick="resetFilter(); return false;" class="gaming-logo text-3xl sm:text-4xl font-bold tracking-wide" id="ui-site-title">
+        OptiMized
+      </a>
+
+      <!-- Mobile Owner Lock Button -->
+      <button onclick="handleAdminButtonClick()" class="md:hidden glass-panel p-2.5 rounded-xl text-gray-300 hover:text-white transition" title="Owner Admin">
+        <i id="mobile-lock-icon" class="fa-solid fa-lock text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Center: Glassmorphic Search Bar -->
+    <div class="w-full md:w-96 lg:w-[420px]">
+      <div class="glass-panel rounded-xl flex items-center px-3.5 py-2 focus-within:border-teal-400/60 transition">
+        <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm mr-2.5"></i>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search files, tags, or categories..."
+          class="bg-transparent border-none outline-none text-sm text-gray-100 placeholder-gray-400 w-full"
+          oninput="handleSearch(this.value)"
+        />
+        <button id="clear-search-btn" onclick="clearSearch()" class="hidden text-gray-400 hover:text-white text-xs ml-2">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Optional Promo Card + Desktop Owner Lock Trigger -->
+    <div class="hidden md:flex items-center gap-3">
+      <!-- Top Right Promo Card (matching screenshot style) -->
+      <a id="top-promo-card" href="#" target="_blank" rel="noopener" class="glass-panel rounded-xl px-4 py-2.5 flex items-center gap-3 hover:border-teal-400/50 transition max-w-xs group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white shrink-0 shadow">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="overflow-hidden">
+          <div class="flex items-center gap-1.5">
+            <span id="ui-top-promo-title" class="text-xs font-bold text-white truncate">GITHUB PAGES HOSTED</span>
+            <span id="ui-top-promo-badge" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-teal-500/30 text-teal-300 uppercase">VERIFIED</span>
+          </div>
+          <p id="ui-top-promo-sub" class="text-[11px] text-gray-300 truncate">Fast, lightweight & open downloads</p>
+        </div>
+      </a>
+
+      <!-- Owner Lock Button -->
+      <button onclick="handleAdminButtonClick()" id="desktop-lock-btn" class="glass-panel p-3 rounded-xl text-gray-300 hover:text-teal-300 hover:border-teal-400/40 transition" title="Owner Customization & Upload">
+        <i id="desktop-lock-icon" class="fa-solid fa-lock text-sm"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT GRID (Left Sidebar + Center Download Hub + Right Space)  -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT SIDEBAR: Categories Panel -->
+    <aside class="lg:col-span-3 xl:col-span-2 w-full">
+      <div class="glass-panel rounded-2xl p-2.5">
+        <div class="flex items-center justify-between px-2 pb-2 mb-1 border-b border-white/10 lg:hidden">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Categories</span>
+        </div>
+        <nav id="category-list" class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0 custom-scroll">
+          <!-- Categories rendered dynamically via JS -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- CENTER MAIN PANEL: File List + Downloads Action Box -->
+    <section class="lg:col-span-6 xl:col-span-7 xl:col-start-4 w-full flex flex-col gap-4 max-w-2xl mx-auto">
+
+      <!-- Upper Card: File Directory List -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-list-ul text-gray-300 text-sm"></i>
+            <h2 id="ui-list-subtitle" class="text-sm sm:text-base font-semibold text-gray-100">
+              Curated & Optimized Downloads
+            </h2>
+          </div>
+          <span id="item-count-badge" class="text-xs text-gray-400 bg-white/5 px-2.5 py-0.5 rounded-full">
+            0 items
+          </span>
+        </div>
+
+        <!-- Scrollable Items Container -->
+        <div id="items-container" class="max-h-[340px] sm:max-h-[380px] overflow-y-auto custom-scroll pr-1 space-y-1">
+          <!-- Items rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Lower Card: Selected File Details & Download Button -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-arrow-down text-gray-200 text-sm"></i>
+            <h3 id="ui-download-box-title" class="text-sm sm:text-base font-semibold text-white">Downloads</h3>
+          </div>
+          <span id="selected-version-badge" class="text-xs text-teal-300 font-medium"></span>
+        </div>
+
+        <!-- Selected Item Preview Details -->
+        <div id="selected-item-info" class="mb-3.5 bg-black/25 rounded-xl p-3 border border-white/5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="selected-title" class="text-sm font-semibold text-white">Select an item from the list above</span>
+            <div id="selected-tags" class="flex flex-wrap gap-1"></div>
+          </div>
+          <p id="selected-desc" class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+            Click any project or file in the list to inspect details and download.
+          </p>
+        </div>
+
+        <!-- Wide Teal Download Button -->
+        <button
+          id="main-download-btn"
+          onclick="triggerSelectedDownload()"
+          disabled
+          class="w-full py-2.5 px-4 rounded-xl btn-teal disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-download"></i>
+          <span id="ui-download-btn-text">Download</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SIDEBAR: Optional Floating Status/Promo Widget (matching bottom-right card) -->
+    <aside class="lg:col-span-3 w-full flex flex-col justify-end lg:min-h-[460px]">
+      <div id="bottom-right-widget" class="glass-panel rounded-2xl p-4 border border-teal-500/20 max-w-xs ml-auto w-full">
+        <div class="flex items-center justify-between mb-2">
+          <span id="ui-widget-tag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-teal-500/25 text-teal-300">
+            LITE EDITION
+          </span>
+          <i class="fa-solid fa-microchip text-teal-400 text-sm"></i>
+        </div>
+        <h4 id="ui-widget-title" class="text-sm font-bold text-white">SYSTEM OPTIMIZER</h4>
+        <p id="ui-widget-sub" class="text-xs text-gray-300 mt-1">Low-End PC & Gaming Tweaks</p>
+        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-400">
+          <span>Static GitHub Build</span>
+          <span class="text-emerald-400 font-semibold flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Online
+          </span>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM FOOTER BAR                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="w-full px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 z-10 text-xs text-gray-300">
+    <!-- Bottom Left: Social Icons -->
+    <div class="flex items-center gap-3">
+      <a id="social-discord" href="https://discord.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-gray-200 hover:text-indigo-400 hover:scale-105 transition" title="Discord">
+        <i class="fa-brands fa-discord text-sm"></i>
+      </a>
+      <a id="social-youtube" href="https://youtube.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-gray-200 hover:text-red-400 hover:scale-105 transition" title="YouTube">
+        <i class="fa-brands fa-youtube text-sm"></i>
+      </a>
+      <a id="social-whatsapp" href="https://whatsapp.com" target="_blank" rel="noopener" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-gray-200 hover:text-emerald-400 hover:scale-105 transition" title="WhatsApp / Contact">
+        <i class="fa-brands fa-whatsapp text-sm"></i>
+      </a>
+    </div>
+
+    <!-- Bottom Center: DMCA / Contact Notice -->
+    <div id="ui-footer-text" class="text-center text-gray-300/90 font-medium drop-shadow">
+      DMCA & Contact: admin@optimized.github.io
+    </div>
+
+    <!-- Bottom Right: Quick Owner Status Indicator -->
+    <div class="flex items-center gap-2">
+      <button onclick="handleAdminButtonClick()" class="glass-panel px-3 py-1.5 rounded-lg text-[11px] text-gray-300 hover:text-white flex items-center gap-1.5 transition">
+        <i id="footer-lock-icon" class="fa-solid fa-lock text-teal-400"></i>
+        <span id="footer-lock-label">Owner Login</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER (Replaces alert/confirm)                    -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: OWNER LOGIN / UNLOCK MODAL                                   -->
+  <!-- ===================================================================== -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl max-w-sm w-full p-6 border border-teal-500/30 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Owner Access</h3>
+            <p class="text-xs text-gray-400">Enter your Owner PIN to customize & upload</p>
+          </div>
+        </div>
+        <button onclick="closeModal('login-modal')" class="text-gray-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitOwnerLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Owner Password / PIN</label>
+          <input
+            id="owner-pin-input"
+            type="password"
+            required
+            placeholder="Default PIN: 1234"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:border-teal-400 outline-none"
+          />
+          <p class="text-[11px] text-gray-400 mt-1.5">
+            Default demo PIN is <code class="text-teal-300">1234</code>. You can change this inside Site Settings once logged in.
+          </p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('login-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-gray-300">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl btn-teal text-xs font-semibold text-white">
+            Unlock Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD / EDIT / UPLOAD FILE MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-lg w-full p-6 border border-teal-500/30 shadow-2xl my-8">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+        <h3 id="item-modal-title" class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up text-teal-400"></i> Add / Upload File
+        </h3>
+        <button onclick="closeModal('item-modal')" class="text-gray-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveItemForm(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-item-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Project / File Title *</label>
+            <input id="form-item-title" type="text" required placeholder="e.g. OptiCraft FPS Pack" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:border-teal-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Category *</label>
+            <select id="form-item-category" class="w-full px-3 py-2 rounded-xl bg-gray-900 border border-white/15 text-white text-sm focus:border-teal-400 outline-none">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Tags (comma separated)</label>
+            <input id="form-item-tags" type="text" placeholder="BACKPORT, WINDOWS, LITE" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:border-teal-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Version & Size</label>
+            <input id="form-item-version" type="text" placeholder="v1.0 • 24.5 MB" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:border-teal-400 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Description / Notes</label>
+          <textarea id="form-item-desc" rows="2" placeholder="Brief summary of features, compatibility, or instructions..." class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:border-teal-400 outline-none"></textarea>
+        </div>
+
+        <!-- File Upload / GitHub Link Section -->
+        <div class="p-3.5 rounded-xl bg-black/35 border border-teal-500/25 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-teal-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-zipper"></i> File Source (Upload or Link)
+            </label>
+            <span class="text-[10px] text-gray-400">GitHub Pages Ready</span>
+          </div>
+
+          <!-- Local File Picker -->
+          <div>
+            <input
+              id="form-item-file"
+              type="file"
+              onchange="handleLocalFileSelect(this)"
+              class="block w-full text-xs text-gray-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-500 cursor-pointer"
+            />
+            <p id="file-upload-hint" class="text-[11px] text-gray-400 mt-1">
+              • Files under <strong>2 MB</strong> are embedded directly into your exported <code>index.html</code>.<br/>
+              • For larger files (ISOs, games), place them in a <code>files/</code> folder in your GitHub repo or paste a direct URL below.
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-gray-300 mb-1">Direct Download URL or Repo Path (e.g. <code>./files/pack.zip</code>)</label>
+            <input id="form-item-url" type="text" placeholder="https://github.com/user/repo/releases/download/... or ./files/app.zip" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white text-xs focus:border-teal-400 outline-none" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('item-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-gray-300">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl btn-teal text-xs font-semibold text-white">
+            Save Entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SITE CUSTOMIZATION & CATEGORIES SETTINGS MODAL               -->
+  <!-- ===================================================================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-2xl w-full p-6 border border-teal-500/30 shadow-2xl my-8 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-teal-400"></i> Customize Website & Categories
+        </h3>
+        <button onclick="closeModal('settings-modal')" class="text-gray-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Branding & Theme -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-300">1. Branding & Wallpaper</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Site Title</label>
+              <input id="set-site-title" type="text" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Logo Outline Color</label>
+              <input id="set-logo-color" type="color" class="w-full h-9 rounded-xl bg-black/40 border border-white/15 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Accent Button Color</label>
+              <input id="set-accent-color" type="color" class="w-full h-9 rounded-xl bg-black/40 border border-white/15 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">List Subtitle</label>
+              <input id="set-list-subtitle" type="text" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Footer Contact / DMCA Text</label>
+              <input id="set-footer-text" type="text" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Background Image URL (or upload local wallpaper)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="set-bg-url" type="text" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+              <label class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-white font-medium cursor-pointer text-center">
+                <i class="fa-solid fa-image mr-1"></i> Upload Image
+                <input type="file" accept="image/*" class="hidden" onchange="handleBgUpload(this)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories Management -->
+        <div class="space-y-2.5 pt-3 border-t border-white/10">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-300">2. Categories</h4>
+          <div class="flex gap-2">
+            <input id="new-category-input" type="text" placeholder="New category name..." class="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+            <button type="button" onclick="addCategory()" class="px-3.5 py-2 rounded-xl btn-teal text-xs font-semibold text-white">
+              + Add
+            </button>
+          </div>
+          <div id="settings-categories-list" class="flex flex-wrap gap-2 pt-1">
+            <!-- Category pills rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Social Links & Promo Widgets -->
+        <div class="space-y-3 pt-3 border-t border-white/10">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-300">3. Social Links & Side Widgets</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Discord URL</label>
+              <input id="set-social-discord" type="text" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">YouTube URL</label>
+              <input id="set-social-youtube" type="text" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">WhatsApp / Contact URL</label>
+              <input id="set-social-whatsapp" type="text" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <label class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
+              <input id="set-show-top-promo" type="checkbox" class="rounded accent-teal-500" />
+              Show Top-Right Promo Banner Card
+            </label>
+            <label class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
+              <input id="set-show-bottom-widget" type="checkbox" class="rounded accent-teal-500" />
+              Show Bottom-Right Status Widget Card
+            </label>
+          </div>
+        </div>
+
+        <!-- Owner Security & Backup -->
+        <div class="space-y-3 pt-3 border-t border-white/10">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-300">4. Owner Password & Backup</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Change Owner PIN / Password</label>
+              <input id="set-new-pin" type="password" placeholder="Leave blank to keep current PIN" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white text-xs" />
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportConfigJSON()" class="flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-white font-medium">
+                <i class="fa-solid fa-download mr-1"></i> Backup JSON
+              </button>
+              <label class="flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs text-white font-medium cursor-pointer text-center">
+                <i class="fa-solid fa-upload mr-1"></i> Restore JSON
+                <input type="file" accept=".json" class="hidden" onchange="importConfigJSON(this)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-4 border-t border-white/10">
+          <button type="button" onclick="resetToEmbeddedDefaults()" class="text-xs text-red-400 hover:text-red-300 underline">
+            Reset Local Edits
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal('settings-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-gray-300">
+              Cancel
+            </button>
+            <button type="button" onclick="saveSiteSettings()" class="px-5 py-2 rounded-xl btn-teal text-xs font-semibold text-white">
+              Apply & Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'optiprojects_owner_draft_v1';
+    const AUTH_SESSION_KEY = 'optiprojects_owner_unlocked';
+
+    let config = {};
+    let currentCategory = 'Mix';
+    let searchQuery = '';
+    let selectedItemId = null;
+    let isOwnerUnlocked = false;
+
+    // Temporary holder for uploaded file inside modal
+    let pendingUploadedFile = {
+      name: '',
+      dataUrl: ''
+    };
+
+    // SHA-256 helper for Owner Password verification
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Load initial configuration from embedded JSON or owner's localStorage draft
+    function initConfig() {
+      const embeddedRaw = document.getElementById('site-config-data').textContent;
+      const embeddedConfig = JSON.parse(embeddedRaw);
+
+      const savedDraft = localStorage.getItem(STORAGE_KEY);
+      if (savedDraft) {
+        try {
+          config = JSON.parse(savedDraft);
+        } catch (e) {
+          config = embeddedConfig;
+        }
+      } else {
+        config = embeddedConfig;
+      }
+
+      currentCategory = config.activeDefaultCategory || (config.categories[0] || 'All');
+      isOwnerUnlocked = sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+    }
+
+    function persistDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      } catch (e) {
+        showToast('Storage quota warning: use external links for large files.', 'error');
+      }
+    }
+
+    // Apply visual theme, texts, background, and widgets
+    function applyBranding() {
+      document.title = `${config.siteTitle} - Download Hub`;
+      document.getElementById('ui-site-title').textContent = config.siteTitle;
+      document.documentElement.style.setProperty('--logo-stroke', config.logoColor || '#1ad1c5');
+      document.documentElement.style.setProperty('--accent-teal', config.accentColor || '#2c5e5a');
+
+      document.getElementById('ui-list-subtitle').textContent = config.listSubtitle || 'Curated & Optimized Downloads';
+      document.getElementById('ui-download-box-title').textContent = config.downloadBoxTitle || 'Downloads';
+      document.getElementById('ui-download-btn-text').textContent = config.downloadBtnText || 'Download';
+      document.getElementById('ui-footer-text').textContent = config.footerText || '';
+
+      // Background wallpaper
+      const bgLayer = document.getElementById('bg-layer');
+      if (config.backgroundImage) {
+        bgLayer.style.backgroundImage = `url('${config.backgroundImage}')`;
+      }
+
+      // Socials
+      document.getElementById('social-discord').href = config.socials?.discord || '#';
+      document.getElementById('social-youtube').href = config.socials?.youtube || '#';
+      document.getElementById('social-whatsapp').href = config.socials?.whatsapp || '#';
+
+      // Widgets
+      const topPromo = document.getElementById('top-promo-card');
+      if (config.widgets?.showTopPromo) {
+        topPromo.classList.remove('hidden');
+        topPromo.href = config.widgets.topPromoLink || '#';
+        document.getElementById('ui-top-promo-title').textContent = config.widgets.topPromoTitle || '';
+        document.getElementById('ui-top-promo-sub').textContent = config.widgets.topPromoSubtitle || '';
+        document.getElementById('ui-top-promo-badge').textContent = config.widgets.topPromoBadge || '';
+      } else {
+        topPromo.classList.add('hidden');
+      }
+
+      const bottomWidget = document.getElementById('bottom-right-widget');
+      if (config.widgets?.showBottomWidget) {
+        bottomWidget.classList.remove('hidden');
+        document.getElementById('ui-widget-title').textContent = config.widgets.bottomWidgetTitle || '';
+        document.getElementById('ui-widget-sub').textContent = config.widgets.bottomWidgetSubtitle || '';
+        document.getElementById('ui-widget-tag').textContent = config.widgets.bottomWidgetTag || '';
+      } else {
+        bottomWidget.classList.add('hidden');
+      }
+
+      // Owner UI state
+      updateOwnerUIState();
+    }
+
+    function updateOwnerUIState() {
+      const toolbar = document.getElementById('owner-toolbar');
+      const desktopIcon = document.getElementById('desktop-lock-icon');
+      const mobileIcon = document.getElementById('mobile-lock-icon');
+      const footerIcon = document.getElementById('footer-lock-icon');
+      const footerLabel = document.getElementById('footer-lock-label');
+
+      if (isOwnerUnlocked) {
+        toolbar.classList.remove('hidden');
+        desktopIcon.className = 'fa-solid fa-lock-open text-teal-300 text-sm';
+        mobileIcon.className = 'fa-solid fa-lock-open text-teal-300 text-sm';
+        footerIcon.className = 'fa-solid fa-lock-open text-emerald-400';
+        footerLabel.textContent = 'Owner Unlocked';
+      } else {
+        toolbar.classList.add('hidden');
+        desktopIcon.className = 'fa-solid fa-lock text-sm';
+        mobileIcon.className = 'fa-solid fa-lock text-sm';
+        footerIcon.className = 'fa-solid fa-lock text-teal-400';
+        footerLabel.textContent = 'Owner Login';
+      }
+    }
+
+    // Render Sidebar Categories
+    function renderCategories() {
+      const container = document.getElementById('category-list');
+      container.innerHTML = '';
+
+      const allCats = ['All', ...(config.categories || [])];
+
+      allCats.forEach(cat => {
+        const btn = document.createElement('button');
+        const isActive = currentCategory === cat && !searchQuery;
+        btn.className = `px-3.5 py-2 rounded-xl text-sm text-center lg:text-center whitespace-nowrap transition font-medium text-gray-200 hover:bg-white/10 ${isActive ? 'cat-active' : ''}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentCategory = cat;
+          searchQuery = '';
+          document.getElementById('search-input').value = '';
+          document.getElementById('clear-search-btn').classList.add('hidden');
+          renderCategories();
+          renderItems();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // Render Filtered Items List
+    function renderItems() {
+      const container = document.getElementById('items-container');
+      container.innerHTML = '';
+
+      let filtered = config.items || [];
+
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(item =>
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          (item.tags && item.tags.some(t => t.toLowerCase().includes(q)))
+        );
+      } else if (currentCategory !== 'All') {
+        filtered = filtered.filter(item => item.category === currentCategory);
+      }
+
+      document.getElementById('item-count-badge').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-gray-400 text-sm">
+            <i class="fa-regular fa-folder-open text-2xl mb-2 block opacity-60"></i>
+            No files found in this view.
+          </div>
+        `;
+        return;
+      }
+
+      // Auto-select first item if current selection isn't visible
+      if (!filtered.some(i => i.id === selectedItemId)) {
+        selectItem(filtered[0].id, false);
+      }
+
+      filtered.forEach(item => {
+        const row = document.createElement('div');
+        const isSelected = item.id === selectedItemId;
+        row.className = `group flex items-center justify-between gap-2 px-3 py-2 rounded-lg cursor-pointer hover:bg-white/10 transition ${isSelected ? 'item-selected' : ''}`;
+        row.onclick = () => selectItem(item.id, true);
+
+        const tagsHtml = (item.tags || []).map(tag => `
+          <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-white/10 text-gray-200 border border-white/10">
+            ${escapeHtml(tag)}
+          </span>
+        `).join('');
+
+        const fileBadge = item.fileDataUrl
+          ? `<span class="text-[10px] text-emerald-400 ml-1" title="Embedded File Ready"><i class="fa-solid fa-paperclip"></i></span>`
+          : '';
+
+        const ownerControls = isOwnerUnlocked ? `
+          <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+            <button onclick="openItemModal('${item.id}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-teal-600 text-gray-200 hover:text-white text-xs transition" title="Edit">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button onclick="deleteItem('${item.id}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-red-600 text-gray-200 hover:text-white text-xs transition" title="Delete">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        ` : '';
+
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="text-sm font-medium text-gray-100 truncate">${escapeHtml(item.title)}</span>
+            <div class="flex flex-wrap items-center gap-1">
+              ${tagsHtml}
+              ${fileBadge}
+            </div>
+          </div>
+          ${ownerControls}
+        `;
+
+        container.appendChild(row);
+      });
+    }
+
+    function selectItem(id, rerenderList = true) {
+      selectedItemId = id;
+      const item = (config.items || []).find(i => i.id === id);
+      const btn = document.getElementById('main-download-btn');
+
+      if (!item) {
+        btn.disabled = true;
+        return;
+      }
+
+      document.getElementById('selected-title').textContent = item.title;
+      document.getElementById('selected-version-badge').textContent = item.version || item.category;
+      document.getElementById('selected-desc').textContent = item.description || 'Ready for direct download.';
+
+      const tagsContainer = document.getElementById('selected-tags');
+      tagsContainer.innerHTML = (item.tags || []).map(tag => `
+        <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-teal-500/20 text-teal-300 border border-teal-500/30">
+          ${escapeHtml(tag)}
+        </span>
+      `).join('');
+
+      btn.disabled = false;
+      if (rerenderList) renderItems();
+    }
+
+    // Download Handler
+    function triggerSelectedDownload() {
+      const item = (config.items || []).find(i => i.id === selectedItemId);
+      if (!item) return;
+
+      if (item.fileDataUrl) {
+        const a = document.createElement('a');
+        a.href = item.fileDataUrl;
+        a.download = item.fileName || `${item.title.replace(/\s+/g, '_')}.bin`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Downloading "${item.fileName || item.title}"...`, 'success');
+      } else if (item.downloadUrl) {
+        window.open(item.downloadUrl, '_blank', 'noopener');
+        showToast(`Opening download link for "${item.title}"`, 'info');
+      } else {
+        showToast('No file or download URL configured for this item yet.', 'error');
+      }
+    }
+
+    // Search Handling
+    function handleSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderCategories();
+      renderItems();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+
+    function resetFilter() {
+      clearSearch();
+      currentCategory = config.categories[0] || 'All';
+      renderCategories();
+      renderItems();
+    }
+
+    // =========================================================================
+    // OWNER AUTHENTICATION & ADMIN ACTIONS
+    // =========================================================================
+    function handleAdminButtonClick() {
+      if (isOwnerUnlocked) {
+        openSettingsModal();
+      } else {
+        document.getElementById('owner-pin-input').value = '';
+        openModal('login-modal');
+        setTimeout(() => document.getElementById('owner-pin-input').focus(), 100);
+      }
+    }
+
+    async function submitOwnerLogin(e) {
+      e.preventDefault();
+      const inputPin = document.getElementById('owner-pin-input').value.trim();
+      const hashed = await sha256(inputPin);
+
+      if (hashed === config.ownerPinHash) {
+        isOwnerUnlocked = true;
+        sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+        closeModal('login-modal');
+        updateOwnerUIState();
+        renderItems();
+        showToast('Owner Mode Unlocked! You can now upload files & customize.', 'success');
+      } else {
+        showToast('Incorrect Owner PIN.', 'error');
+      }
+    }
+
+    function lockOwnerMode() {
+      isOwnerUnlocked = false;
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      updateOwnerUIState();
+      renderItems();
+      showToast('Owner Mode Locked.', 'info');
+    }
+
+    // =========================================================================
+    // ADD / EDIT / UPLOAD ITEM MODAL LOGIC
+    // =========================================================================
+    function openItemModal(itemId = null) {
+      if (!isOwnerUnlocked) return;
+
+      const catSelect = document.getElementById('form-item-category');
+      catSelect.innerHTML = (config.categories || []).map(c =>
+        `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`
+      ).join('');
+
+      pendingUploadedFile = { name: '', dataUrl: '' };
+      document.getElementById('form-item-file').value = '';
+
+      if (itemId) {
+        const item = config.items.find(i => i.id === itemId);
+        if (!item) return;
+        document.getElementById('item-modal-title').innerHTML = `<i class="fa-solid fa-pen text-teal-400"></i> Edit Download Item`;
+        document.getElementById('edit-item-id').value = item.id;
+        document.getElementById('form-item-title').value = item.title;
+        catSelect.value = item.category;
+        document.getElementById('form-item-tags').value = (item.tags || []).join(', ');
+        document.getElementById('form-item-version').value = item.version || '';
+        document.getElementById('form-item-desc').value = item.description || '';
+        document.getElementById('form-item-url').value = item.downloadUrl || '';
+        if (item.fileDataUrl) {
+          pendingUploadedFile = { name: item.fileName, dataUrl: item.fileDataUrl };
+          document.getElementById('file-upload-hint').innerHTML = `<span class="text-emerald-400 font-semibold">Currently attached file: ${escapeHtml(item.fileName)}</span>`;
+        }
+      } else {
+        document.getElementById('item-modal-title').innerHTML = `<i class="fa-solid fa-cloud-arrow-up text-teal-400"></i> Upload / Add New File`;
+        document.getElementById('edit-item-id').value = '';
+        document.getElementById('form-item-title').value = '';
+        if (currentCategory !== 'All') catSelect.value = currentCategory;
+        document.getElementById('form-item-tags').value = '';
+        document.getElementById('form-item-version').value = '';
+        document.getElementById('form-item-desc').value = '';
+        document.getElementById('form-item-url').value = '';
+      }
+
+      openModal('item-modal');
+    }
+
+    function handleLocalFileSelect(input) {
+      const file = input.files[0];
+      if (!file) return;
+
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      if (!document.getElementById('form-item-title').value) {
+        document.getElementById('form-item-title').value = file.name.replace(/\.[^/.]+$/, "");
+      }
+      if (!document.getElementById('form-item-version').value) {
+        document.getElementById('form-item-version').value = `v1.0 • ${sizeMB} MB`;
+      }
+
+      if (file.size <= 2.5 * 1024 * 1024) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          pendingUploadedFile = {
+            name: file.name,
+            dataUrl: evt.target.result
+          };
+          document.getElementById('file-upload-hint').innerHTML =
+            `<span class="text-emerald-400 font-semibold"><i class="fa-solid fa-check"></i> Attached "${escapeHtml(file.name)}" (${sizeMB} MB) — will be embedded directly in exported HTML!</span>`;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        pendingUploadedFile = { name: file.name, dataUrl: '' };
+        const repoPath = `./files/${file.name}`;
+        document.getElementById('form-item-url').value = repoPath;
+        document.getElementById('file-upload-hint').innerHTML =
+          `<span class="text-amber-300 font-semibold">File is ${sizeMB} MB (> 2.5 MB).</span> Set path to <code>${escapeHtml(repoPath)}</code> — upload <code>${escapeHtml(file.name)}</code> into a <code>files/</code> folder in your GitHub repo!`;
+      }
+    }
+
+    function saveItemForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-item-id').value;
+      const title = document.getElementById('form-item-title').value.trim();
+      const category = document.getElementById('form-item-category').value;
+      const tagsRaw = document.getElementById('form-item-tags').value;
+      const tags = tagsRaw.split(',').map(t => t.trim().toUpperCase()).filter(Boolean);
+      const version = document.getElementById('form-item-version').value.trim();
+      const description = document.getElementById('form-item-desc').value.trim();
+      const downloadUrl = document.getElementById('form-item-url').value.trim();
+
+      const itemObj = {
+        id: id || `item-${Date.now()}`,
+        title,
+        category,
+        tags,
+        version,
+        description,
+        downloadUrl,
+        fileName: pendingUploadedFile.name,
+        fileDataUrl: pendingUploadedFile.dataUrl
+      };
+
+      if (id) {
+        const idx = config.items.findIndex(i => i.id === id);
+        if (idx !== -1) config.items[idx] = itemObj;
+        showToast(`Updated "${title}"`, 'success');
+      } else {
+        config.items.unshift(itemObj);
+        currentCategory = category;
+        showToast(`Added "${title}" to ${category}`, 'success');
+      }
+
+      persistDraft();
+      closeModal('item-modal');
+      renderCategories();
+      selectedItemId = itemObj.id;
+      renderItems();
+      selectItem(itemObj.id, false);
+    }
+
+    function deleteItem(id) {
+      if (!isOwnerUnlocked) return;
+      const item = config.items.find(i => i.id === id);
+      if (!item) return;
+
+      config.items = config.items.filter(i => i.id !== id);
+      persistDraft();
+      renderItems();
+      showToast(`Deleted "${item.title}"`, 'info');
+    }
+
+    // =========================================================================
+    // SITE CUSTOMIZATION SETTINGS LOGIC
+    // =========================================================================
+    function openSettingsModal() {
+      if (!isOwnerUnlocked) return;
+
+      document.getElementById('set-site-title').value = config.siteTitle || '';
+      document.getElementById('set-logo-color').value = config.logoColor || '#1ad1c5';
+      document.getElementById('set-accent-color').value = config.accentColor || '#2c5e5a';
+      document.getElementById('set-list-subtitle').value = config.listSubtitle || '';
+      document.getElementById('set-footer-text').value = config.footerText || '';
+      document.getElementById('set-bg-url').value = config.backgroundImage || '';
+
+      document.getElementById('set-social-discord').value = config.socials?.discord || '';
+      document.getElementById('set-social-youtube').value = config.socials?.youtube || '';
+      document.getElementById('set-social-whatsapp').value = config.socials?.whatsapp || '';
+
+      document.getElementById('set-show-top-promo').checked = !!config.widgets?.showTopPromo;
+      document.getElementById('set-show-bottom-widget').checked = !!config.widgets?.showBottomWidget;
+      document.getElementById('set-new-pin').value = '';
+
+      renderSettingsCategories();
+      openModal('settings-modal');
+    }
+
+    function renderSettingsCategories() {
+      const list = document.getElementById('settings-categories-list');
+      list.innerHTML = (config.categories || []).map((cat, index) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs text-gray-100 border border-white/15">
+          ${escapeHtml(cat)}
+          <button type="button" onclick="removeCategory(${index})" class="text-red-400 hover:text-red-300 ml-1" title="Remove Category">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </span>
+      `).join('');
+    }
+
+    function addCategory() {
+      const input = document.getElementById('new-category-input');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!config.categories.includes(val)) {
+        config.categories.push(val);
+        renderSettingsCategories();
+      }
+      input.value = '';
+    }
+
+    function removeCategory(idx) {
+      if (config.categories.length <= 1) {
+        showToast('At least one category is required.', 'error');
+        return;
+      }
+      config.categories.splice(idx, 1);
+      renderSettingsCategories();
+    }
+
+    function handleBgUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.getElementById('set-bg-url').value = evt.target.result;
+        showToast('Custom wallpaper loaded! Click "Apply & Save".', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveSiteSettings() {
+      config.siteTitle = document.getElementById('set-site-title').value.trim() || 'OptiMized';
+      config.logoColor = document.getElementById('set-logo-color').value;
+      config.accentColor = document.getElementById('set-accent-color').value;
+      config.listSubtitle = document.getElementById('set-list-subtitle').value.trim();
+      config.footerText = document.getElementById('set-footer-text').value.trim();
+      config.backgroundImage = document.getElementById('set-bg-url').value.trim();
+
+      config.socials = {
+        discord: document.getElementById('set-social-discord').value.trim(),
+        youtube: document.getElementById('set-social-youtube').value.trim(),
+        whatsapp: document.getElementById('set-social-whatsapp').value.trim()
+      };
+
+      config.widgets.showTopPromo = document.getElementById('set-show-top-promo').checked;
+      config.widgets.showBottomWidget = document.getElementById('set-show-bottom-widget').checked;
+
+      const newPin = document.getElementById('set-new-pin').value.trim();
+      if (newPin.length >= 4) {
+        config.ownerPinHash = await sha256(newPin);
+        showToast('Owner PIN updated!', 'success');
+      }
+
+      persistDraft();
+      applyBranding();
+      renderCategories();
+      renderItems();
+      closeModal('settings-modal');
+      showToast('Site customization saved!', 'success');
+    }
+
+    function resetToEmbeddedDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      initConfig();
+      applyBranding();
+      renderCategories();
+      renderItems();
+      closeModal('settings-modal');
+      showToast('Reverted to original GitHub file state.', 'info');
+    }
+
+    // =========================================================================
+    // GITHUB PAGES ONE-CLICK EXPORT (Serializes changes into index.html)
+    // =========================================================================
+    function exportGitHubHTML() {
+      if (!isOwnerUnlocked) return;
+
+      // Clone current DOM document cleanly
+      const docClone = document.documentElement.cloneNode(true);
+
+      // Update the embedded JSON script inside the cloned DOM
+      const configScript = docClone.querySelector('#site-config-data');
+      configScript.textContent = '\n' + JSON.stringify(config, null, 2) + '\n  ';
+
+      // Ensure Owner toolbar and modals are hidden by default in exported public HTML
+      const toolbar = docClone.querySelector('#owner-toolbar');
+      if (toolbar) toolbar.classList.add('hidden');
+      ['login-modal', 'item-modal', 'settings-modal'].forEach(id => {
+        const m = docClone.querySelector(`#${id}`);
+        if (m) m.classList.add('hidden');
+      });
+
+      const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Exported "index.html"! Commit & push it to your GitHub repo to publish.', 'success');
+    }
+
+    function exportConfigJSON() {
+      const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'optimized-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importConfigJSON(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.items)) {
+            config = parsed;
+            persistDraft();
+            applyBranding();
+            renderCategories();
+            renderItems();
+            closeModal('settings-modal');
+            showToast('Backup restored successfully!', 'success');
+          }
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // UI HELPERS
+    // =========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'border-emerald-500/50 bg-emerald-950/90 text-emerald-200',
+        error: 'border-red-500/50 bg-red-950/90 text-red-200',
+        info: 'border-teal-500/50 bg-gray-900/90 text-gray-100'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border backdrop-blur-md shadow-xl text-xs font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid fa-circle-info"></i> <span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initConfig();
+      applyBranding();
+      renderCategories();
+      renderItems();
+    });
+  </script>
+</body>
+</html>
